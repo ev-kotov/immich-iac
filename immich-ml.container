@@ -5,6 +5,7 @@ Description=Immich Machine Learning Service
 ContainerName=immich-machine-learning
 Image=ghcr.io/immich-app/immich-machine-learning:v3.2.4
 EnvironmentFile=/home/kot/projects/immich-iac/immich.env
+Environment=HF_ENDPOINT=https://www.modelscope.cn
 Volume=/srv/immich-data/model-cache:/cache:Z
 Network=traefik-public.network
 

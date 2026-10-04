@@ -1,0 +1,9 @@
+[Unit]
+Description=Trigger Immich Database Backup with Delay after Boot
+
+[Timer]
+OnBootSec=6min
+OnUnitActiveSec=24h
+
+[Install]
+WantedBy=timers.target

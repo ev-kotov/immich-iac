@@ -1,0 +1,22 @@
+[Unit]
+Description=Immich Main Server
+Requires=immich-db.service immich-redis.service immich-ml.service
+After=immich-db.service immich-redis.service immich-ml.service
+
+[Container]
+ContainerName=immich-server
+Image=ghcr.io/immich-app/immich-server:v3.2.4
+EnvironmentFile=/home/kot/projects/immich-iac/immich.env
+Volume=/srv/immich-data/upload:/usr/src/app/upload:Z
+Volume=/etc/localtime:/etc/localtime:ro
+Network=traefik-public.network
+
+Label="traefik.enable=true"
+Label="traefik.http.routers.immich.rule=Host(`media.standcat.ru`)"
+Label="traefik.http.routers.immich.entrypoints=websecure"
+Label="traefik.http.routers.immich.tls=true"
+Label="traefik.http.routers.immich.tls.certresolver=letsencrypt"
+Label="traefik.http.services.immich.loadbalancer.server.port=2283"
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Immich Machine Learning Service
+
+[Container]
+ContainerName=immich-machine-learning
+Image=ghcr.io/immich-app/immich-machine-learning:v3.2.4
+EnvironmentFile=/home/kot/projects/immich-iac/immich.env
+Volume=/srv/immich-data/model-cache:/cache:Z
+Network=traefik-public.network
+
+[Install]
+WantedBy=default.target

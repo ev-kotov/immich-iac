@@ -1,0 +1,10 @@
+[Unit]
+Description=Immich Redis Service
+
+[Container]
+ContainerName=immich-redis
+Image=docker.io/redis:7-alpine
+Network=traefik-public.network
+
+[Install]
+WantedBy=default.target

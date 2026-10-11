@@ -1,9 +1,0 @@
-[Unit]
-Description=Trigger Podman Prune with Delay after Boot
-
-[Timer]
-OnBootSec=10min
-OnUnitActiveSec=7d
-
-[Install]
-WantedBy=timers.target

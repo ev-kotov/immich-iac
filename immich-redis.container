@@ -1,9 +1,12 @@
 [Unit]
 Description=Immich Redis Service
+After=traefik-public-network.service
+Requires=traefik-public-network.service
 
 [Container]
 ContainerName=immich-redis
 Image=docker.io/redis:7-alpine
+
 Network=traefik-public.network
 
 [Install]

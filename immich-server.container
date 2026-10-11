@@ -5,10 +5,11 @@ After=immich-db.service immich-redis.service immich-ml.service
 
 [Container]
 ContainerName=immich-server
-Image=ghcr.io/immich-app/immich-server:v3.2.4
-EnvironmentFile=/home/kot/projects/immich-iac/immich.env
+Image=ghcr.io/immich-app/immich-server:v3.3.1
+EnvironmentFile=%h/projects/immich-iac/immich.env
 Volume=/srv/immich-data/upload:/usr/src/app/upload:Z
 Volume=/etc/localtime:/etc/localtime:ro
+
 Network=traefik-public.network
 
 Label="traefik.enable=true"

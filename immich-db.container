@@ -1,12 +1,15 @@
 [Unit]
 Description=Immich Database Service
+After=traefik-public-network.service
+Requires=traefik-public-network.service
 
 [Container]
 ContainerName=immich-db
 Image=ghcr.io/immich-app/postgres:17-vectorchord1.1.1-pgvector0.8.5
-EnvironmentFile=/home/kot/projects/immich-iac/immich.env
+EnvironmentFile=%h/projects/immich-iac/immich.env
 Environment=shared_preload_libraries=vchord.so
 Volume=/srv/immich-data/postgres:/var/lib/postgresql/data:Z,U
+
 Network=traefik-public.network
 
 [Install]

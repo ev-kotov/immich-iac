@@ -2,8 +2,9 @@
 Description=Trigger Immich Database Backup with Delay after Boot
 
 [Timer]
-OnBootSec=6min
-OnUnitActiveSec=24h
+OnCalendar=*-*-* 15:00:00
+Persistent=true
+RandomizeDelaySec=30min
 
 [Install]
 WantedBy=timers.target

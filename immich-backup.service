@@ -1,10 +1,11 @@
 [Unit]
 Description=Immich Database Backup Service
+Wants=immich-db.service
 After=immich-db.service
 
 [Service]
 Type=oneshot
-ExecStart=/home/kot/projects/immich-iac/backup-db.sh
+ExecStart=%h/projects/immich-iac/backup-db.sh
 
 [Install]
 WantedBy=default.target

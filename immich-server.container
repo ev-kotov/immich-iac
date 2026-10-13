@@ -13,11 +13,14 @@ Volume=/etc/localtime:/etc/localtime:ro
 Network=traefik-public.network
 
 Label="traefik.enable=true"
-Label="traefik.http.routers.immich.rule=Host(`media.standcat.ru`)"
+Label="traefik.http.routers.immich.rule=Host(`immich.standcat.ru`)"
 Label="traefik.http.routers.immich.entrypoints=websecure"
 Label="traefik.http.routers.immich.tls=true"
 Label="traefik.http.routers.immich.tls.certresolver=letsencrypt"
 Label="traefik.http.services.immich.loadbalancer.server.port=2283"
+
+[Service]
+Restart=always
 
 [Install]
 WantedBy=default.target

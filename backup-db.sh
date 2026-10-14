@@ -26,4 +26,9 @@ podman exec -e PGPASSWORD="$POSTGRES_PASSWORD" immich-db \
 
 find "$BACKUP_DIR" -type f -name "immich_db_*.sql.gz" -mtime +3 -delete
 
-base_log_ok "Backup saved in $BACKUP_DIR"
+MSG="Backup completed and saved to $BACKUP_DIR"
+
+base_log_ok "$MSG"
+
+source "$HOME/projects/notify-sh-lib/lib/email.sh"
+email_send "genre-grunt-dander@duck.com" "Systemd notify - immich database dump" "$MSG" 

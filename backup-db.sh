@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-PODMAN_SH_LIB="$HOME/projects/podman-sh-lib"
-source "$PODMAN_SH_LIB/lib/podman.sh"
+source "$HOME/projects/podman-sh-lib/lib/podman.sh"
 
 BACKUP_DIR="/srv/immich-data/backups"
 ENV_FILE="$HOME/projects/immich-iac/immich.env"
@@ -23,6 +22,8 @@ base_log_step "Run backup and rotation."
 podman exec -e PGPASSWORD="$POSTGRES_PASSWORD" immich-db \
     pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -F c \
     | gzip > "$BACKUP_DIR/immich_db_$TIMESTAMP.sql.gz"
+
+podman_marker_set "$BACKUP_DIR/.last-dump-is-ok"
 
 find "$BACKUP_DIR" -type f -name "immich_db_*.sql.gz" -mtime +3 -delete
 

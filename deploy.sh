@@ -16,7 +16,7 @@ mkdir -p "$DATA_DIR/model-cache"
 mkdir -p "$DATA_DIR/upload"
 mkdir -p "$DATA_DIR/backups"
 
-base_log_step "Correct rights."
+base_log_step "Correct permissions"
 
 chmod 755 "$DATA_DIR/backups"
 chmod 644 "$PROJECT_DIR/immich.env"

@@ -3,14 +3,13 @@ set -e
 
 source "$HOME/projects/podman-sh-lib/lib/podman.sh"
 
-BACKUP_DIR="/srv/immich-data/backups"
-ENV_FILE="$HOME/projects/immich-iac/immich.env"
-TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+set -a
+source "$HOME/projects/immich-iac/immich.env"
+set +a
 
 base_log_step "Preparing directories and files."
+BACKUP_DIR="/srv/immich-data/backups"
 mkdir -p "$BACKUP_DIR"
-
-export $(grep -E '^(POSTGRES_USER|POSTGRES_PASSWORD|POSTGRES_DB)=' "$ENV_FILE" | xargs)
 
 if ! podman ps --format '{{.Names}}' | grep -q "^immich-db$"; then
     base_log_error "Container immich-db not started. Backup inposible." >&2
@@ -19,6 +18,7 @@ fi
 
 base_log_step "Run backup and rotation."
 
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 podman exec -e PGPASSWORD="$POSTGRES_PASSWORD" immich-db \
     pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -F c \
     | gzip > "$BACKUP_DIR/immich_db_$TIMESTAMP.sql.gz"
@@ -32,4 +32,4 @@ MSG="Backup completed and saved to $BACKUP_DIR"
 base_log_ok "$MSG"
 
 source "$HOME/projects/notify-sh-lib/lib/email.sh"
-email_send "genre-grunt-dander@duck.com" "Systemd notify - immich database backup" "$MSG" 
+email_send "$EMAIL" "Systemd notify - immich database backup" "$MSG" 
